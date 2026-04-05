@@ -26,6 +26,7 @@
 
 #include "hal.h"
 #include "rp_clocks.h"
+#include "core_cm33.h"
 
 /*===========================================================================*/
 /* Driver local definitions.                                                 */
@@ -126,6 +127,13 @@ void hal_lld_init(void) {
 #endif
 #if defined(RP_PIO_REQUIRED)
   pioInit();
+#endif
+
+  /* Enable GPIO co-processor (CP0) access */
+  SCB->CPACR |= (3UL << 0*2);       /* set CP0 Full Access in Secrure mode */
+  SCB->NSACR |= (1UL << 0);         /* enable CP0 Non-secure Access */
+#if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
+  SCB_NS->CPACR |= (3UL << 0*2);    /* set CP0 Full Access in Normal mode */
 #endif
 
   /* Bind the system timer IRQ to this core for tickless mode. */
