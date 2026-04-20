@@ -144,6 +144,8 @@ void rp_clock_init(void) {
   /* Calculate cycles for 1us tick based on clk_ref frequency. */
   uint32_t cycles = RP_XOSCCLK / 1000000U;
 
+  /* Disable running timer before changing cycle count */
+  TICKS->TICK[TIMER0_TICK].CTRL = 0;
   /* Start tick generators */
   for (uint32_t i = 0U; i < 6U; i++) {
     TICKS->TICK[i].CYCLES = cycles;
