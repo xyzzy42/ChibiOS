@@ -1314,8 +1314,7 @@ __STATIC_FORCEINLINE void port_wait_for_interrupt(void) {
  * @return              The realtime counter value.
  */
 __STATIC_FORCEINLINE rtcnt_t port_rt_get_counter_value(void) {
-
-  return DWT->CYCCNT;
+  return TIMER0->TIMERAWL;
 }
 #endif
 
